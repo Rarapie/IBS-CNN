@@ -154,6 +154,21 @@ Enter the analysis mode (all/stepwise/pedigree): all
 | `stepwise 4` | All pairs within each consecutive group of four. Replace `4` with any group size of at least two that divides the sample count. | 12 |
 | `pedigree` | All pairs are computed, then only pairs with the same sample ID prefix before the first underscore are retained. | 4 |
 
+For a given locus, let $G_i G_j$ and $G_k G_l$ be the genotypes of individuals A and B. The allele frequencies of $G_k$ and $G_l$ are $p_k$ and $p_l$, respectively. The Kronecker delta $\delta_{ab}$ equals 1 if $G_a = G_b$ and 0 otherwise.
+
+| Eq. | Relationship | Likelihood ratio at one locus |
+| --- | --- | --- |
+| (1) | Parent–offspring (PO) | $\displaystyle \frac{\delta_{ik}+\delta_{jk}}{4p_{k}}+\frac{\delta_{il}+\delta_{jl}}{4p_{l}}$ |
+| (2) | Full siblings (FS) | $\displaystyle \frac{1}{4}+\frac{\delta_{ik}+\delta_{jk}}{8p_{k}}+\frac{\delta_{il}+\delta_{jl}}{8p_{l}}+\frac{\delta_{jk}\delta_{il}+\delta_{ik}\delta_{jl}}{8p_{k}p_{l}}$ |
+| (3) | 2nd degree | $\displaystyle \frac{1}{2}+\frac{\delta_{ik}+\delta_{jk}}{8p_{k}}+\frac{\delta_{il}+\delta_{jl}}{8p_{l}}$ |
+| (4) | 3rd degree | $\displaystyle \frac{3}{4}+\frac{\delta_{ik}+\delta_{jk}}{16p_{k}}+\frac{\delta_{il}+\delta_{jl}}{16p_{l}}$ |
+| (5) | 4th degree | $\displaystyle \frac{7}{8}+\frac{\delta_{ik}+\delta_{jk}}{32p_{k}}+\frac{\delta_{il}+\delta_{jl}}{32p_{l}}$ |
+| (6) | 5th degree | $\displaystyle \frac{15}{16}+\frac{\delta_{ik}+\delta_{jk}}{64p_{k}}+\frac{\delta_{il}+\delta_{jl}}{64p_{l}}$ |
+
+**Implementation note.** When the two individuals share no alleles at a biallelic locus, equation (1) gives a parent–offspring LR of zero. In this case, [the script](./lr_cal.py#L186-L193) uses $0.001/(p_{\mathrm{ref}}p_{\mathrm{alt}})$ for the parent–offspring LR, where the two frequencies refer to the reference and alternate alleles. Equations (2)–(6) reduce to their constant terms in this case.
+
+The table gives the LR for a single locus. The CSV columns combine scores across loci as described below.
+
 ### Output scores
 
 The script writes `<VCF_basename>.csv` in the working directory. Back up any existing file with that name before rerunning the script.
