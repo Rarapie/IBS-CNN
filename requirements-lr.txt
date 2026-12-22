@@ -1,0 +1,10 @@
+pandas==2.0.3 ; python_version < "3.12"
+numpy==1.26.4 ; python_version < "3.12"
+numba==0.59.1 ; python_version < "3.12"
+llvmlite==0.42.0 ; python_version < "3.12"
+pandas>=2.2.3,<3 ; python_version >= "3.12"
+numpy>=2.1,<2.3 ; python_version >= "3.12"
+numba>=0.61,<0.63 ; python_version >= "3.12"
+tqdm==4.67.1
+psutil==6.0.0 ; python_version < "3.12"
+psutil>=6.1 ; python_version >= "3.12"

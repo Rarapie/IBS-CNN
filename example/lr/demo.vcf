@@ -1,0 +1,5 @@
+##fileformat=VCFv4.2
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	Family1_SyntheticSample01	Family1_SyntheticSample02	Family2_SyntheticSample03	Family2_SyntheticSample04	Family3_SyntheticSample05	Family3_SyntheticSample06	Family4_SyntheticSample07	Family4_SyntheticSample08
+1	100	demo1	A	G	.	PASS	.	GT	0/0	0/0	0/1	1/1	1/0	1/1	0/0	0/1
+1	200	demo2	A	G	.	PASS	.	GT	0/0	1/1	1/0	0/0	0/1	0/1	1/1	0/0
