@@ -133,8 +133,8 @@ python lr_cal.py
 At the three prompts, enter these values one at a time, without quotation marks.
 
 ```text
-Enter the path to the .vcf file: example/lr/demo.vcf
-Enter the path to the .afreq file: example/lr/demo.afreq
+Enter the path to the .vcf file: example/test.vcf
+Enter the path to the .afreq file: example/mix.afreq
 Enter the analysis mode (all/stepwise/pedigree): all
 ```
 
