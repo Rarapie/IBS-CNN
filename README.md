@@ -115,7 +115,7 @@ graph LR
 
 ---
 
-## <a id="lrcalpy"></a> `lr_cal.py`
+## <a id="lrcalpy"></a> `LR calculator`
 
 [`lr_cal.py`](./lr_cal.py) calculates pairwise likelihood ratio (LR) scores for six kinship hypotheses from SNP genotypes and alternate allele frequencies. It runs independently of image generation and CNN inference. It requires neither a trained model nor a GPU.
 
@@ -137,8 +137,6 @@ Enter the path to the .vcf file: example/lr/demo.vcf
 Enter the path to the .afreq file: example/lr/demo.afreq
 Enter the analysis mode (all/stepwise/pedigree): all
 ```
-
-The [synthetic VCF](./example/lr/demo.vcf) contains eight samples and two variants. The [frequency file](./example/lr/demo.afreq) assigns an alternate allele frequency of 0.5 to each variant. You should see `Loaded 2 variants from the VCF file.` In `all` mode, the script writes 28 pairs to `demo.csv` in the current working directory. The first run may take longer while Numba compiles the calculations.
 
 ### Input files
 
@@ -176,23 +174,6 @@ $$
 Subtract 1 from a score to recover the sum of log10 LRs, subject to CSV rounding. The script writes four significant digits.
 
 **Worked example.** For the first pair in `demo.vcf`, both samples have genotype `0/0` at the first site. At the second site, one has `0/0` and the other has `1/1`. The [full-sibling calculation](./lr_cal.py#L186-L212) gives site LRs of 2.25 and 0.25. The combined LR is 0.5625. The CSV reports `FS_CLR` as `7.501e-01`, from `1 + log10(0.5625)`.
-
-### Check the variant IDs
-
-Run this check from the repository root with the same Python environment. Replace the example path with your own VCF path. Stop if the comparison fails. A match verifies the order and count of IDs read, but does not validate allele frequencies or the statistical model.
-
-```python
-from lr_cal import process_vcf
-
-path = "example/lr/demo.vcf"
-with open(path, encoding="utf-8-sig") as vcf:
-    expected = [line.split("\t")[2] for line in vcf if line.strip() and not line.startswith("#")]
-
-observed = process_vcf(path)["ID"].astype(str).tolist()
-if not expected or observed != expected:
-    raise ValueError(f"Variant ID mismatch. Expected {len(expected)} sites, read {len(observed)}.")
-print(f"Verified {len(observed)} variant IDs in order.")
-```
 
 ---
 
