@@ -173,8 +173,6 @@ $$
 
 Subtract 1 from a score to recover the sum of log10 LRs, subject to CSV rounding. The script writes four significant digits.
 
-**Worked example.** For the first pair in `demo.vcf`, both samples have genotype `0/0` at the first site. At the second site, one has `0/0` and the other has `1/1`. The [full-sibling calculation](./lr_cal.py#L186-L212) gives site LRs of 2.25 and 0.25. The combined LR is 0.5625. The CSV reports `FS_CLR` as `7.501e-01`, from `1 + log10(0.5625)`.
-
 ---
 
 ## Citation
