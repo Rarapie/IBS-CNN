@@ -154,6 +154,8 @@ Enter the analysis mode (all/stepwise/pedigree): all
 | `stepwise 4` | All pairs within each consecutive group of four. Replace `4` with any group size of at least two that divides the sample count. | 12 |
 | `pedigree` | All pairs are computed, then only pairs with the same sample ID prefix before the first underscore are retained. | 4 |
 
+### Equations
+
 For a given locus, let $G_i G_j$ and $G_k G_l$ be the genotypes of individuals A and B. The allele frequencies of $G_k$ and $G_l$ are $p_k$ and $p_l$, respectively. The Kronecker delta $\delta_{ab}$ equals 1 if $G_a = G_b$ and 0 otherwise.
 
 | Eq. | Relationship | Likelihood ratio at one locus |
